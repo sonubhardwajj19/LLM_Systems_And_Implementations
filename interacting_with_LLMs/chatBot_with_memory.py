@@ -10,11 +10,12 @@ def chat(user_msg):
 
     try:
         res = client.models.generate_content(
-          model="gemini-helium",
+          model="antigravity-preview-05-2026",
           contents=conversation
         )
         reply = res.text
     except Exception as e:
+        conversation.pop()
         return f"An error ocurred while processing your request{e}"
 
 
@@ -23,5 +24,19 @@ def chat(user_msg):
     return reply
 
 
-print(chat("Hello there my name is sonu remember"))
-print(chat("what is my namw"))
+# print(chat("Hello there my name is sonu remember"))
+# print(chat("what is my namw"))
+
+
+print("Type 'exit' to stop the bot")
+
+while True:
+    user_msg = input("You : ").strip()
+      # strip() -> remove extra space
+
+    if user_msg.lower() == 'exit':
+      break
+    if not user_msg:
+      continue
+    
+    print("Model : ",chat(user_msg))
